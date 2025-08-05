@@ -1,0 +1,81 @@
+import pygame
+import sys
+
+#initialize pygame
+pygame.init()
+
+#initialize clock. sets constant time throughout the game
+clock = pygame.time.Clock()
+
+#set up display default pixels
+WIDTH, HEIGHT = 640, 360
+
+#fullscreen
+screen = pygame.display.set_mode(((0,0), pygame.FULLSCREEN)
+
+# Colors
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+RED = (255, 0, 0)
+BLUE = (0, 0, 255)
+YELLOW = (255, 255, 0)
+
+# Fonts
+font = pygame.font.SysFont("comicsans", 24)
+
+#inventory
+inventory = []
+
+# Backgrounds
+title_screen = pygame.image.load("assets/images/backgrounds/title_screen.png")
+scene_1 = pygame.image.load("assets/images/backgrounds/scene_1.png")
+
+#character paths
+
+#scene one characters and animation images
+slave_trader_img = pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing1.png").convert_alpha()
+
+slave_trader_images = [
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing1.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing1.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing1.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing2.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing3.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing4.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing5.png)
+]
+   
+whinius_standing = pygame.image.load("assets/images/characters/whinius/whinius.png").convert_alpha()
+
+whinius_walk_right_images = [
+    pygame.image.load("assets/images/characters/whinius/whinius_walkright1.png"),
+    pygame.image.load("assets/images/characters/whinius/whinius_walkright2.png"),
+    pygame.image.load("assets/images/characters/whinius/whinius_walkright3.png"),
+    pygame.image.load("assets/images/characters/whinius/whinius_walkright4.png")
+]
+
+#object paths
+
+#scene one objects
+
+boulder_img = pygame.image.load("assets/images/objects/boulder.png").convert_alpha()
+chain_link_img = pygame.image.load("assets/images/objects/chain_link.png").convert_alpha()
+key_img = pygame.image.load("assets/images/objects/key.png").convert_alpha()
+
+#global commands
+
+#allows scrolling through menu items
+selected_index = 0
+
+#can be referenced later to indicate right walking images
+facing_direction = "right"
+
+#pop up menu
+
+popup_menu_active = False
+popup_menu_position = (0, 0)
+popup_target_object = None
+popup_buttons = []
+just_opened_popup = False
+
+

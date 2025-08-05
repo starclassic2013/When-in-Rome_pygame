@@ -1,0 +1,60 @@
+import pygame
+import sys
+
+# Initialize pygame
+pygame.init()
+clock = pygame.time.Clock()
+
+# Set up display
+WIDTH, HEIGHT = 640, 360
+screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+
+# Colors
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+RED = (255, 0, 0)
+BLUE = (0, 0, 255)
+YELLOW = (255, 255, 0)
+
+# Fonts
+font = pygame.font.SysFont("comicsans", 24)
+
+# Backgrounds
+title_screen = pygame.image.load("assets/images/backgrounds/title_screen.png")
+scene_1 = pygame.image.load("assets/images/backgrounds/scene_1.png")
+
+# Buttons
+buttons = [
+    {"rect": pygame.Rect(20, 50, 120, 20), "text": "New Game"},
+    {"rect": pygame.Rect(20, 100, 120, 20), "text": "Open Game"},
+    {"rect": pygame.Rect(20, 150, 120, 20), "text": "Quit"}
+]
+selected_index = 0
+
+def draw_text(text, font, color, surface, x, y):
+    text_obj = font.render(text, True, color)
+    text_rect = text_obj.get_rect(center=(x, y))
+    surface.blit(text_obj, text_rect)
+
+# Scene 1 Assets
+slave_trader_images = [
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing1.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing2.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing3.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing4.png"),
+    pygame.image.load("assets/images/characters/slave_trader/slave_trader_standing5.png")
+]
+
+whinius_standing = pygame.image.load("assets/images/characters/whinius/whinius.png").convert_alpha()
+
+whinius_walk_images = [
+    pygame.image.load("assets/images/characters/whinius/whinius_walk3.png").convert_alpha(),
+    pygame.image.load("assets/images/characters/whinius/whinius_walk4.png").convert_alpha(),
+    pygame.image.load("assets/images/characters/whinius/whinius_walk5.png").convert_alpha(),
+    pygame.image.load("assets/images/characters/whinius/whinius_walk6.png").convert_alpha()
+]
+
+whinius_walk_right_images = [
+    pygame.image.load("assets/images/characters/whinius/whinius_walkright1.png"),
+    pygame.image.load("assets/images/characters/whinius/whinius_walkright2.png"),
+    pygame.image.load("assets/images/charac
